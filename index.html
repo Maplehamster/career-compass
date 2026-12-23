@@ -29,8 +29,8 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:8
 .hero p.lede{margin:0 0 24px;max-width:60ch;color:#cfe0dc;font-size:18px}
 .q{margin:0 0 18px}
 .q h2{font-size:18px;margin:0 0 8px;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:500 16px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #6f9792;background:transparent;color:var(--heroInk);cursor:pointer}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;max-width:1000px}
+.chips button{font:500 16px/1.2 Figtree,sans-serif;height:58px;padding:0 12px;border-radius:10px;text-align:center;border:2px solid #6f9792;background:transparent;color:var(--heroInk);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--heroInk);color:var(--hero);border-color:var(--heroInk);font-weight:700}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
 .results h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px;line-height:1.15}
@@ -51,8 +51,8 @@ summary{cursor:pointer;color:var(--go);font-weight:700;min-height:44px;display:f
 .small{font-size:14px;color:var(--mut);margin:6px 0 0}
 .browse{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 input[type=search]{font:16px Figtree,sans-serif;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 260px;max-width:420px}
-.filter{display:flex;gap:6px;flex-wrap:wrap}
-.filter button{font:500 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1 1 440px;max-width:560px}
+.filter button{font:500 15px/1.2 Figtree,sans-serif;height:46px;padding:0 6px;border-radius:10px;text-align:center;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .filter button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
 .row:hover{background:var(--chip)}
