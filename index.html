@@ -13,31 +13,36 @@
 <meta property="og:image" content="https://maplehamster.github.io/career-compass/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%230f3d3e'/><path d='M16 5l4 11-4 11-4-11z' fill='%23f3efe6'/><path d='M16 5l4 11h-8z' fill='%233fbf8f'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%2356695e'/><path d='M16 5l4 11-4 11-4-11z' fill='%23f3f2ee'/><path d='M16 5l4 11h-8z' fill='%231c1d1b'/></svg>">
 <style>
-@font-face{font-family:Figtree;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/figtree-latin.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#14171a);--card:light-dark(#ffffff,#1d2226);--ink:light-dark(#15181c,#eef0f1);--mut:light-dark(#5b6168,#a3abb3);--line:light-dark(#e3dfd6,#2e353b);--hero:light-dark(#0f3d3e,#0b2e2f);--heroInk:#f3efe6;--go:light-dark(#17805f,#3fbf8f);--mid:light-dark(#b7790c,#e0a93a);--stop:light-dark(#c2412d,#f0745d);--chip:light-dark(#eef3f1,#243034)}
+@font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ee,#161816);--card:light-dark(#ffffff,#1f2220);--ink:light-dark(#1c1d1b,#ecedea);--mut:light-dark(#5f625d,#a5aaa4);--line:light-dark(#dcdad4,#323632);--hero:light-dark(#e3e2dd,#202321);--heroInk:var(--ink);--btn:light-dark(#ecebe7,#262a27);--btnLine:light-dark(#b9b8b2,#4a4f4a);--sage:#56695e;--go:light-dark(#56695e,#8fb09b);--mid:light-dark(#a87b32,#d6a95c);--stop:light-dark(#a8503f,#e08672);--chip:light-dark(#ebeae5,#262a27)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.hero{background:var(--hero);color:var(--heroInk)}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
-.hero p.lede{margin:0 0 24px;max-width:60ch;color:#cfe0dc;font-size:18px}
-.q{margin:0 0 18px}
-.q h2{font-size:18px;margin:0 0 8px;font-weight:700}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;max-width:1000px}
-.chips button{font:500 16px/1.2 Figtree,sans-serif;height:58px;padding:0 12px;border-radius:10px;text-align:center;border:2px solid #6f9792;background:transparent;color:var(--heroInk);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--heroInk);color:var(--hero);border-color:var(--heroInk);font-weight:700}
-button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.hero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(38px,6vw,64px);line-height:1;margin:0 0 16px;font-weight:800;letter-spacing:-.03em}
+.hero p.lede{margin:0 0 24px;max-width:60ch;color:light-dark(#3f413d,#c9ccc6);font-size:clamp(17px,1.6vw,19px)}
+.q{margin:0 0 22px}
+.q h2{font-size:18px;margin:0 0 12px;font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1000px}
+#qZ,#qP{grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px}
+@media(max-width:760px){.chips,#qZ,#qP{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips button{font:400 16px/1.25 Inter,system-ui,sans-serif;height:56px;padding:0 12px;border-radius:6px;text-align:center;border:1px solid var(--btnLine);background:var(--btn);color:var(--ink);cursor:pointer}
+#qI button{height:64px}
+.chips button:hover{border-color:var(--sage)}
+.chips button[aria-pressed=true]{background:var(--sage);color:#fff;border-color:var(--sage)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
 .results h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px;line-height:1.15}
 .sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.card{background:var(--card);border-radius:14px;padding:18px 18px 14px;border:1px solid var(--line);display:flex;flex-direction:column}
-.card h3{font-size:21px;line-height:1.2;margin:8px 0 12px}
-.badge{align-self:flex-start;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;color:#fff}
+.card{background:var(--card);border-radius:10px;padding:18px 18px 14px;border:1px solid var(--line);display:flex;flex-direction:column}
+.card h3{font-size:22px;line-height:1.2;margin:12px 0 12px;letter-spacing:-.01em}
+.badge{align-self:flex-start;font-weight:600;font-size:14px;padding:4px 12px;border-radius:20px;color:#fff}
+:root:not([data-theme=light]) .badge{color:light-dark(#fff,#161816)}
 .b-go{background:var(--go)}.b-mid{background:var(--mid)}.b-stop{background:var(--stop)}
 .fact{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
 .fact i{width:14px;height:14px;border-radius:50%;margin-top:4px;display:block}
@@ -50,20 +55,20 @@ summary{cursor:pointer;color:var(--go);font-weight:700;min-height:44px;display:f
 .why .note{color:var(--mut);font-size:14px;margin-top:6px}
 .warn{font-size:14px;color:var(--mut);margin:-2px 0 6px 30px}
 .spark{display:block;width:100%;height:110px;overflow:visible}
-.spark text{font:13px Figtree,sans-serif;fill:var(--mut)}
+.spark text{font:13px Inter,system-ui,sans-serif;fill:var(--mut)}
 .small{font-size:14px;color:var(--mut);margin:6px 0 0}
 .browse{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-input[type=search]{font:16px Figtree,sans-serif;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 260px;max-width:420px}
+input[type=search]{font:16px Inter,system-ui,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--btnLine);border-radius:6px;background:var(--card);color:var(--ink);flex:1 1 260px;max-width:420px}
 .filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1 1 440px;max-width:560px}
-.filter button{font:500 15px/1.2 Figtree,sans-serif;height:46px;padding:0 6px;border-radius:10px;text-align:center;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.filter button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.filter button{font:400 15px/1.2 Inter,system-ui,sans-serif;height:46px;padding:0 6px;border-radius:6px;text-align:center;border:1px solid var(--btnLine);background:var(--btn);color:var(--ink);cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
 .row:hover{background:var(--chip)}
 .row span.t{font-weight:600}
 .row small{display:block;color:var(--mut);font-size:14px}
 .dots{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
 .dots i{width:12px;height:12px;border-radius:50%;display:inline-block}
-.more{margin-top:14px;font:700 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.more{margin-top:14px;font:600 16px Inter,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;font-size:15px;color:var(--mut)}
 .how h3{color:var(--ink);font-size:17px;margin:0 0 4px}
 .how a{color:var(--ink)}
@@ -75,8 +80,8 @@ input[type=search]{font:16px Figtree,sans-serif;min-height:46px;padding:0 14px;b
 <header class="hero band"><div class="wrap">
   <h1>Career Compass</h1>
   <p class="lede">Find work that's growing and hard for AI to take over. Answer three quick questions and we'll show you the careers worth a closer look.</p>
-  <p style="margin:-14px 0 22px;color:#a9c4bf;font-size:15px">Free. No sign-up, no cookies, no tracking. Uses US data: outlooks in other countries can differ.</p>
-  <div class="q"><h2>1. What do you enjoy? <span style="font-weight:400;color:#a9c4bf">Pick any</span></h2><div class="chips" id="qI"></div></div>
+  <p style="margin:-10px 0 34px;color:var(--mut);font-size:15px">Free. No sign-up, no cookies, no tracking. Uses US data: outlooks in other countries can differ.</p>
+  <div class="q"><h2>1. What do you enjoy? <span style="font-weight:400;color:var(--mut);margin-left:6px">Pick any</span></h2><div class="chips" id="qI"></div></div>
   <div class="q"><h2>2. How much training are you up for?</h2><div class="chips" id="qZ"></div></div>
   <div class="q"><h2>3. What matters most to you?</h2><div class="chips" id="qP"></div></div>
 </div></header>

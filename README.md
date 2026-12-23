@@ -14,4 +14,4 @@ Live: https://maplehamster.github.io/career-compass/
 
 Figures are US-based estimates, not guarantees.
 
-Font: Figtree (SIL Open Font License), self-hosted.
+Font: Inter (SIL Open Font License), self-hosted.
