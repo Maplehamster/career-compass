@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Career Compass</title>
-<meta name="claude:search" content="Career Compass helps people looking for direction find jobs that are growing and hard for AI to take over. Answer three quick questions about what you enjoy, how much training you are open to and what matters most, and get career cards with plain-English verdicts on future demand, AI exposure, pay, training and current hiring, plus a searchable list of about 700 US occupations. Like a career quiz or job outlook guide.">
-<meta name="description" content="Free tool: find careers that are growing and hard for AI to take over. Answer 3 questions, get plain-English verdicts on demand, AI exposure, pay and training for about 700 US jobs.">
+<meta name="claude:search" content="Career Compass helps people looking for direction find jobs that are growing and hard for AI to take over. Answer three quick questions about what you enjoy, how much training you are open to and what matters most, and get career cards with plain-English verdicts on future demand, AI exposure, pay, training and current hiring, plus a searchable list of about 750 US occupations. Like a career quiz or job outlook guide.">
+<meta name="description" content="Free tool: find careers that are growing and hard for AI to take over. Answer 3 questions, get plain-English verdicts on demand, AI exposure, pay and training for about 750 US jobs.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Career Compass: jobs that are growing and hard for AI to take over">
-<meta property="og:description" content="Answer 3 quick questions. Get plain-English verdicts on future demand, AI exposure, pay and training for about 700 US jobs. Free, no sign-up.">
+<meta property="og:description" content="Answer 3 quick questions. Get plain-English verdicts on future demand, AI exposure, pay and training for about 750 US jobs. Free, no sign-up.">
 <meta property="og:url" content="https://maplehamster.github.io/career-compass/">
 <meta property="og:image" content="https://maplehamster.github.io/career-compass/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -89,7 +89,7 @@ input[type=search]{font:16px Figtree,sans-serif;min-height:46px;padding:0 14px;b
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap" id="open">
   <h2 style="font-size:clamp(22px,3vw,28px);margin:0 0 6px">Look up any job</h2>
-  <p class="sub">Search about 700 US jobs, or filter by verdict. Tap a job to see its full card.</p>
+  <p class="sub">Search about 750 US jobs, or filter by verdict. Tap a job to see its full card.</p>
   <div class="browse">
     <input type="search" id="find" placeholder="Try nurse, electrician, accountant" aria-label="Search jobs">
     <div class="filter" id="fv"></div>
@@ -101,10 +101,10 @@ input[type=search]{font:16px Figtree,sans-serif;min-height:46px;padding:0 14px;b
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2 style="font-size:22px;margin:0 0 12px">How we worked this out</h2>
   <div class="how">
-    <div><h3>Future demand</h3><p>The US government's official forecast of how many jobs there will be in 2032 compared with 2022, from the Bureau of Labor Statistics (2022–32 projections). The average job is expected to grow about 3%. "Openings" counts the jobs that come up each year, including people retiring or changing careers.</p></div>
+    <div><h3>Future demand</h3><p>The US government's official forecast of how many jobs there will be in 2035 compared with 2025, from the Bureau of Labor Statistics (2025–35 projections, its latest). The average job is expected to grow about 3.5%. For some jobs the government also explains its reasons, including where it expects AI to reduce or add work; we show these in each job's "Why this verdict?" panel. "Openings" counts the jobs that come up each year, including people retiring or changing careers.</p></div>
     <div><h3>How hard to automate</h3><p>We combine two measures. One is how much of a job's tasks AI tools could speed up, from OpenAI and University of Pennsylvania researchers' 2023 ratings. The other is how much people actually use AI for that job's tasks today, from Anthropic's Economic Index (data from 2025, published December 2026). We also flag jobs whose tasks overlap most with robot and self-driving patents (Webb, 2020). Nobody can predict a date when a job will be automated; this shows how exposed the work is now.</p></div>
-    <div><h3>Pay, training and hiring now</h3><p>Pay is the US median yearly wage (BLS, May 2021). Training is the usual preparation people need, from the US government's O*NET job database. "Hiring now" uses Indeed's job ad data for the wider group the job belongs to, from February 2020, just before COVID, to December 2026.</p></div>
-    <div><h3>Known limits</h3><p>The demand forecast is from the 2022–32 edition, made in 2023; a newer edition exists and will be added. Pay is from 2021, before recent inflation. "AI exposure" measures what AI can do or is used for today, not whether jobs will disappear, and the usage data covers one AI tool (Claude). Job ad data is for broad fields, not exact jobs. The interest and training matches are our own rough groupings. About 120 small or unusual jobs are left out because data was missing. The cut-offs for each verdict are our judgement: growth of 3% or more counts as growing, 8% or more as growing fast, and a fall of more than 2% as shrinking.</p></div>
+    <div><h3>Pay, training and hiring now</h3><p>Pay is the US median yearly wage in 2025, and "Getting in" is the usual education and training needed, both from the Bureau of Labor Statistics. "Hiring now" uses Indeed's job ad data for the wider group the job belongs to, from February 2020, just before COVID, to December 2026.</p></div>
+    <div><h3>Known limits</h3><p>The demand forecast is the government's best estimate, and long-range forecasts are often wrong, especially about technology. "AI exposure" measures what AI can do or is used for today, not whether jobs will disappear, and the usage data covers one AI tool (Claude). Job ad data is for broad fields, not exact jobs. The interest and training matches are our own rough groupings. About 70 very small jobs are left out because data was missing. The cut-offs for each verdict are our judgement: growth of 4% or more (above the 3.5% average) counts as growing, 8% or more as growing fast, and a fall of 2% or more as shrinking.</p></div>
     <div><h3>Please keep in mind</h3><p>These are US figures, and the best data available, not guarantees. Outside the US, demand and pay can differ a lot, so check your own country's careers service too (in New Zealand, careers.govt.nz). Use these as a starting point, then talk to people who do the job. Sources: <a href="https://www.bls.gov/emp/" target="_blank" rel="noopener">BLS Employment Projections</a>, <a href="https://github.com/openai/GPTs-are-GPTs" target="_blank" rel="noopener">GPTs are GPTs</a>, <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex" target="_blank" rel="noopener">Anthropic Economic Index</a> (CC BY), <a href="https://github.com/hiring-lab/job_postings_tracker" target="_blank" rel="noopener">Indeed Hiring Lab</a> (CC BY 4.0), O*NET (CC BY 4.0). Prototype.</p>
     <p>About: an independent side project, built with Claude. Not affiliated with any of these organisations. Your answers stay in your browser. Data last updated December 2026.</p></div>
   </div>
@@ -117,9 +117,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const INT=[["people","Helping people"],["hands","Working with my hands"],["computers","Computers and numbers"],["creative","Creative work"],["outdoors","Being outdoors"]];
 const ZON=[[2,"Start soon, little training"],[3,"A course or apprenticeship"],[4,"A university degree"],[5,"Whatever it takes"]];
 const PRI=[["secure","Job security"],["pay","Good pay"],["open","Lots of openings"]];
-const ZTXT={1:"Little or no training needed",2:"Usually needs high school plus some on-the-job training",3:"Usually needs a vocational course, apprenticeship or 2-year degree",4:"Usually needs a bachelor's degree",5:"Usually needs a graduate or professional degree"};
 let D=null,st={i:[],z:5,p:"secure",q:"",fv:"all",n:30,pick:null};
-const demand=o=>o.chg>=8?["fast","go"]:o.chg>=3?["grow","go"]:o.chg>-2?["steady","mid"]:["shrink","stop"];
+const demand=o=>o.chg>=8?["fast","go"]:o.chg>=4?["grow","go"]:o.chg>-2?["steady","mid"]:["shrink","stop"];
 const robo=o=>o.r>=90||o.c.startsWith("53-3");
 const ai=o=>(o.o>=.3||o.b>=.6)?["low","stop"]:(o.o<.05&&o.b<.3&&!robo(o))?["high","go"]:["med","mid"];
 function verdict(o){const d=demand(o)[0],a=ai(o)[0];
@@ -147,29 +146,31 @@ function spark(o){const m=o.g&&D.ads[o.g];if(!m)return"";const a=D.all,n=m.lengt
   <text x="${pad.l}" y="${H-2}">2020 (COVID dip)</text><text x="${X(n-1)}" y="${H-2}" text-anchor="end">Now</text>
   <text x="${X(n-1)+6}" y="${Y(m[n-1])+4}" style="fill:var(--ink);font-weight:700">This field</text><text x="${X(n-1)+6}" y="${Y(a[n-1])+(Math.abs(Y(a[n-1])-Y(m[n-1]))<14?(Y(a[n-1])>Y(m[n-1])?14:-8):4)}">All jobs</text></svg>`}
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const reason=t=>{let x=t.replace(/^[^-]*? - /,"");x=x.replace(/^share increases as /i,"More of these workers will be needed as ").replace(/^share decreases as /i,"Fewer of these workers will be needed as ");return x.charAt(0).toUpperCase()+x.slice(1)};
 function why(o){
   const [v]=verdict(o),[d]=demand(o),[a]=ai(o),h=hiring(o),e32=Math.round(o.e*(1+o.chg/100)),bp=Math.round(o.b*100),op=Math.round(o.o*100);
-  const dP=`In 2023 the US Bureau of Labor Statistics forecast that the number of ${esc(o.t)} would go from about ${num(o.e)} in 2022 to ${num(e32)} in 2032, a change of ${o.chg>=0?"+":"−"}${Math.abs(o.chg)}%. The average job was forecast to grow 3%. It also expects about ${num(o.open)} openings a year, most of them from people retiring or changing careers${o.open<3000?". That's a small field, so even fast growth means few jobs in total":""}.`;
+  const dP=`In its latest forecast, the US Bureau of Labor Statistics expects the number of ${esc(o.t.charAt(0).toLowerCase()+o.t.slice(1))} to go from about ${num(o.e)} in 2025 to ${num(e32)} in 2035, a change of ${o.chg>=0?"+":"−"}${Math.abs(o.chg)}%. The average job is forecast to grow 3.5%. It also expects about ${num(o.open)} openings a year, most of them from people retiring or changing careers${o.open<3000?". That's a small field, so even fast growth means few jobs in total":""}.`;
   const hP=h?`${h[0]}. This is Indeed's data for the wider field of ${esc(o.g)}, not this exact job, and ads aren't the same as jobs filled.`:`We don't have job ad data matched to this job.`;
   const aP=`Researchers at OpenAI and the University of Pennsylvania (2023) rated about ${bp}% of this job's tasks as ones AI tools could do much faster (for the typical job it is about a third). Anthropic's Economic Index tracks how people actually use its AI, Claude, for work tasks: this job scored ${op} out of 100 (half of all jobs score 0, and the highest is 75)${robo(o)?". Its tasks also overlap with robot or self-driving patents more than most jobs (Webb, 2020)":""}. Being exposed to AI doesn't always mean losing work: AI may help people in the job rather than replace them.`;
   const rule={"Strong bet":"It's a strong bet because jobs are forecast to grow"+(a==="high"?" and the work is hard to automate.":" fast, and the work is only partly exposed to automation."),
    "Worth a look":"It's worth a look because "+(d==="steady"?"demand is forecast to hold steady rather than grow.":"the work is partly exposed to automation, so growth isn't as safe."),
    "Think twice":"Think twice because "+(d==="shrink"&&a==="low"?"jobs are forecast to shrink and the work is highly exposed to AI.":d==="shrink"?"jobs are forecast to shrink.":"the work is highly exposed to AI.")}[v];
   return `<div class="why"><h4>Is demand growing?</h4><p>${dP}</p><p>${hP}</p>${h?spark(o)+`<p class="note">Indeed job ads for ${esc(o.g)}, Feb 2020 to now. Grey line: all jobs.</p>`:""}
+  ${o.n&&o.n.length?`<h4>Why the government expects this</h4>`+o.n.map(t=>`<p>${esc(reason(t))}</p>`).join(""):""}
   <h4>What does the research say about AI and automation?</h4><p>${aP}</p>
   <h4>How we reached the verdict</h4><p>${rule} Pay, training and how big the field is don't change the verdict, only the order of the list.</p>
-  <p class="note">What this can't tell you: what jobs are like where you live, whether you'd enjoy the work, or how fast AI will change. Forecasts made in 2023 may already be out of date.</p></div>`}
+  <p class="note">What this can't tell you: what jobs are like where you live, whether you'd enjoy the work, or how fast AI will change. Forecasts can be wrong, especially about AI.</p>${o.u?`<p><a href="${esc(o.u)}" target="_blank" rel="noopener" style="color:var(--go);font-weight:700">Read the official US career guide for this job ↗</a></p>`:""}</div>`}
 function card(o,open){
   const [v,vc]=verdict(o),[d,dc]=demand(o),[a,ac]=ai(o);
-  const dTxt={fast:"Growing fast",grow:"Growing",steady:"Holding steady",shrink:"Shrinking"}[d]+`: about ${Math.abs(o.chg).toFixed(0)}% ${o.chg>=0?"more":"fewer"} jobs forecast by 2032 (average job: +3%).`;
+  const dTxt={fast:"Growing fast",grow:"Growing",steady:"Holding steady",shrink:"Shrinking"}[d]+`: about ${Math.abs(o.chg).toFixed(0)}% ${o.chg>=0?"more":"fewer"} jobs forecast by 2035 (average job: +3.5%).`;
   const aTxt=a==="med"&&robo(o)&&o.o<.05&&o.b<.3?(o.c.startsWith("53-3")?"Partly exposed: AI chatbots can't do this, but self-driving vehicles could take over some of it.":"Partly exposed: AI chatbots can't do this, but machines and robots could take over some of it."):{high:"Low: AI is rarely used for this work, and it's hard for machines to do.",med:"Partly exposed: AI can help with some of this work.",low:"High: AI is already used for a lot of this work."}[a];
-  const pr=payRank(o.pay),pTxt=`${money(o.pay)} a year (2021), ${pr>.75?"well above":pr>.5?"above":pr>.25?"below":"well below"} the typical job.`;
+  const pr=payRank(o.pay),pTxt=`${money(o.pay)} a year (2025), ${pr>.75?"well above":pr>.5?"above":pr>.25?"below":"well below"} the typical job.`;
   return `<article class="card"><span class="badge b-${vc}">${v}</span><h3>${esc(cap(o.t))}</h3>
   <div class="fact"><i class="i-${dc}"></i><span><b>Future demand.</b> ${dTxt}</span></div>
   ${o.open<3000?`<p class="warn">Small field: about ${num(o.open)} openings a year in the US.</p>`:""}
   <div class="fact"><i class="i-${ac}"></i><span><b>AI exposure.</b> ${aTxt}</span></div>
   <div class="fact"><i class="i-info"></i><span><b>Pay.</b> ${pTxt}</span></div>
-  <div class="fact"><i class="i-info"></i><span><b>Getting in.</b> ${ZTXT[o.z]}.</span></div>
+  <div class="fact"><i class="i-info"></i><span><b>Getting in.</b> ${esc(o.edu)}.</span></div>
   <details${open?" open":""}><summary>Why this verdict? See the data</summary>${why(o)}</details></article>`}
 function matches(){return D.occ.filter(o=>o.z<=st.z&&(!st.i.length||o.i.some(x=>st.i.includes(x))))}
 function renderQuiz(){
@@ -190,7 +191,7 @@ function renderList(){
   L.sort((a,b)=>q?a.t.localeCompare(b.t):score(b)-score(a));
   $("fv").innerHTML=["all","Strong bet","Worth a look","Think twice"].map(k=>`<button type="button" data-fv="${k}" aria-pressed="${st.fv===k}">${k==="all"?"All":k}</button>`).join("");
   $("list").innerHTML=L.slice(0,st.n).map(o=>{const [v,vc]=verdict(o),[,dc]=demand(o),[,ac]=ai(o);
-    return `<div class="row" role="button" tabindex="0" data-c="${o.c}"><span><span class="t">${esc(cap(o.t))}</span><small>${money(o.pay)} · ${o.chg>=0?"+":"−"}${Math.abs(o.chg).toFixed(0)}% jobs by 2032</small></span><span class="dots"><i class="i-${dc}" title="Demand"></i><i class="i-${ac}" title="AI exposure"></i><b style="color:var(--${vc})">${v}</b></span></div>`}).join("")||`<p class="sub">No jobs found. Try a simpler word, like "nurse" or "engineer".</p>`;
+    return `<div class="row" role="button" tabindex="0" data-c="${o.c}"><span><span class="t">${esc(cap(o.t))}</span><small>${money(o.pay)} · ${o.chg>=0?"+":"−"}${Math.abs(o.chg).toFixed(0)}% jobs by 2035</small></span><span class="dots"><i class="i-${dc}" title="Demand"></i><i class="i-${ac}" title="AI exposure"></i><b style="color:var(--${vc})">${v}</b></span></div>`}).join("")||`<p class="sub">No jobs found. Try a simpler word, like "nurse" or "engineer".</p>`;
   $("moreBtn").hidden=L.length<=st.n;
   const p=st.pick&&D.occ.find(o=>o.c===st.pick);$("picked").innerHTML=p?card(p,true):"";
 }
@@ -205,7 +206,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,[data-c]"
   save()});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset?.c){e.preventDefault();e.target.click()}});
 $("find").addEventListener("input",e=>{st.q=e.target.value;st.n=30;renderList();save()});
-addEventListener("claude:export",e=>{if(!D)return;e.detail.setRows("#list",D.occ.map(o=>({"Job":o.t,"Verdict":verdict(o)[0],"Jobs by 2032":(o.chg>=0?"+":"")+o.chg+"%","AI exposure":ai(o)[0],"Median pay":money(o.pay),"Openings a year":o.open,"Training":ZTXT[o.z]})))});
+addEventListener("claude:export",e=>{if(!D)return;e.detail.setRows("#list",D.occ.map(o=>({"Job":o.t,"Verdict":verdict(o)[0],"Jobs by 2035":(o.chg>=0?"+":"")+o.chg+"%","AI exposure":ai(o)[0],"Median pay":money(o.pay),"Openings a year":o.open,"Training":o.edu})))});
 const start=async d=>{if(d&&d.z)st={...st,...d};
   try{D=await (await fetch("data.json")).json()}catch(err){$("rSub").textContent="Couldn't load the career data. Try reloading the page.";return}
   const pays=D.occ.map(o=>o.pay).sort((a,b)=>a-b);payRank=v=>{let lo=0,hi=pays.length;while(lo<hi){const m=lo+hi>>1;pays[m]<v?lo=m+1:hi=m}return lo/pays.length};
