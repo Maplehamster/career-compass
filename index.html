@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Compass</title>
+<meta name="claude:search" content="Career Compass helps people looking for direction find jobs that are growing and hard for AI to take over. Answer three quick questions about what you enjoy, how much training you are open to and what matters most, and get career cards with plain-English verdicts on future demand, AI risk, pay, training and current hiring, plus a searchable list of about 700 US occupations. Like a career quiz or job outlook guide.">
+<meta name="description" content="Free tool: find careers that are growing and hard for AI to take over. Answer 3 questions, get plain-English verdicts on demand, AI risk, pay and training for about 700 US jobs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Career Compass: jobs that are growing and hard for AI to take over">
+<meta property="og:description" content="Answer 3 quick questions. Get plain-English verdicts on future demand, AI risk, pay and training for about 700 US jobs. Free, no sign-up.">
+<meta property="og:url" content="https://maplehamster.github.io/career-compass/">
+<meta property="og:image" content="https://maplehamster.github.io/career-compass/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%230f3d3e'/><path d='M16 5l4 11-4 11-4-11z' fill='%23f3efe6'/><path d='M16 5l4 11h-8z' fill='%233fbf8f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#14171a);--card:light-dark(#ffffff,#1d2226);--ink:light-dark(#15181c,#eef0f1);--mut:light-dark(#5b6168,#a3abb3);--line:light-dark(#e3dfd6,#2e353b);--hero:light-dark(#0f3d3e,#0b2e2f);--heroInk:#f3efe6;--go:light-dark(#17805f,#3fbf8f);--mid:light-dark(#b7790c,#e0a93a);--stop:light-dark(#c2412d,#f0745d);--chip:light-dark(#eef3f1,#243034)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--hero);color:var(--heroInk)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.hero p.lede{margin:0 0 24px;max-width:60ch;color:#cfe0dc;font-size:18px}
+.q{margin:0 0 18px}
+.q h2{font-size:18px;margin:0 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 16px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #6f9792;background:transparent;color:var(--heroInk);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--heroInk);color:var(--hero);border-color:var(--heroInk);font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.results h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px;line-height:1.15}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:18px 18px 14px;border:1px solid var(--line);display:flex;flex-direction:column}
+.card h3{font-size:21px;line-height:1.2;margin:8px 0 12px}
+.badge{align-self:flex-start;font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;color:#fff}
+.b-go{background:var(--go)}.b-mid{background:var(--mid)}.b-stop{background:var(--stop)}
+.fact{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.fact i{width:14px;height:14px;border-radius:50%;margin-top:4px;display:block}
+.i-go{background:var(--go)}.i-mid{background:var(--mid)}.i-stop{background:var(--stop)}.i-info{background:transparent;border:2px solid var(--mut)}
+.fact b{font-weight:700}
+details{margin-top:auto;padding-top:8px}
+summary{cursor:pointer;color:var(--go);font-weight:700;min-height:44px;display:flex;align-items:center}
+.spark{display:block;width:100%;height:110px;overflow:visible}
+.spark text{font:13px Figtree,sans-serif;fill:var(--mut)}
+.small{font-size:14px;color:var(--mut);margin:6px 0 0}
+.browse{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+input[type=search]{font:16px Figtree,sans-serif;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 260px;max-width:420px}
+.filter{display:flex;gap:6px;flex-wrap:wrap}
+.filter button{font:500 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filter button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--chip)}
+.row span.t{font-weight:600}
+.row small{display:block;color:var(--mut);font-size:14px}
+.dots{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.dots i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.more{margin-top:14px;font:700 16px Figtree,sans-serif;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;font-size:15px;color:var(--mut)}
+.how h3{color:var(--ink);font-size:17px;margin:0 0 4px}
+.how a{color:var(--ink)}
+#open{scroll-margin-top:16px}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="wrap">
+  <h1>Career Compass</h1>
+  <p class="lede">Find work that's growing and hard for AI to take over. Answer three quick questions and we'll show you the careers worth a closer look.</p>
+  <p style="margin:-14px 0 22px;color:#a9c4bf;font-size:15px">Free, no sign-up, nothing you click is stored or tracked. Based on US government and research data.</p>
+  <div class="q"><h2>1. What do you enjoy? <span style="font-weight:400;color:#a9c4bf">Pick any</span></h2><div class="chips" id="qI"></div></div>
+  <div class="q"><h2>2. How much training are you up for?</h2><div class="chips" id="qZ"></div></div>
+  <div class="q"><h2>3. What matters most to you?</h2><div class="chips" id="qP"></div></div>
+</div></header>
+<main>
+<section class="band results"><div class="wrap">
+  <h2 id="rTitle">Your best bets</h2>
+  <p class="sub" id="rSub">Loading career data…</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap" id="open">
+  <h2 style="font-size:clamp(22px,3vw,28px);margin:0 0 6px">Look up any job</h2>
+  <p class="sub">Search about 700 US jobs, or filter by verdict. Tap a job to see its full card.</p>
+  <div class="browse">
+    <input type="search" id="find" placeholder="Try nurse, electrician, accountant" aria-label="Search jobs">
+    <div class="filter" id="fv"></div>
+  </div>
+  <div class="cards" id="picked" style="margin-bottom:14px"></div>
+  <div id="list"></div>
+  <button type="button" class="more" id="moreBtn">Show more jobs</button>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 12px">How we worked this out</h2>
+  <div class="how">
+    <div><h3>Future demand</h3><p>The US government's official forecast of how many jobs there will be in 2032 compared with 2022, from the Bureau of Labor Statistics (2022–32 projections). The average job is expected to grow about 3%. "Openings" counts the jobs that come up each year, including people retiring or changing careers.</p></div>
+    <div><h3>How hard to automate</h3><p>We combine two measures. One is how much of a job's tasks AI tools could speed up, from OpenAI and University of Pennsylvania researchers' 2023 ratings. The other is how much people actually use AI for that job's tasks today, from Anthropic's Economic Index (data from 2025, published December 2026). We also flag jobs whose tasks overlap most with robot and self-driving patents (Webb, 2020). Nobody can predict a date when a job will be automated; this shows how exposed the work is now.</p></div>
+    <div><h3>Pay, training and hiring now</h3><p>Pay is the US median yearly wage (BLS, May 2021). Training is the usual preparation people need, from the US government's O*NET job database. "Hiring now" uses Indeed's job ad data for the wider group the job belongs to, from February 2020, just before COVID, to December 2026.</p></div>
+    <div><h3>Please keep in mind</h3><p>These are US figures, and the best data available, not guarantees. Outside the US, demand and pay can differ a lot, so check your own country's careers service too (in New Zealand, careers.govt.nz). Use these as a starting point, then talk to people who do the job. Sources: <a href="https://www.bls.gov/emp/" target="_blank" rel="noopener">BLS Employment Projections</a>, <a href="https://github.com/openai/GPTs-are-GPTs" target="_blank" rel="noopener">GPTs are GPTs</a>, <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex" target="_blank" rel="noopener">Anthropic Economic Index</a> (CC BY), <a href="https://github.com/hiring-lab/job_postings_tracker" target="_blank" rel="noopener">Indeed Hiring Lab</a> (CC BY 4.0), O*NET (CC BY 4.0). Prototype.</p>
+    <p>About: an independent side project, built with Claude. Not affiliated with any of these organisations. Your answers stay in your browser.</p></div>
+  </div>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const INT=[["people","Helping people"],["hands","Working with my hands"],["computers","Computers and numbers"],["creative","Creative work"],["outdoors","Being outdoors"]];
+const ZON=[[2,"Start soon, little training"],[3,"A course or apprenticeship"],[4,"A university degree"],[5,"Whatever it takes"]];
+const PRI=[["secure","Job security"],["pay","Good pay"],["open","Lots of openings"]];
+const ZTXT={1:"Little or no training needed",2:"Usually needs high school plus some on-the-job training",3:"Usually needs a vocational course, apprenticeship or 2-year degree",4:"Usually needs a bachelor's degree",5:"Usually needs a graduate or professional degree"};
+let D=null,st={i:[],z:5,p:"secure",q:"",fv:"all",n:30,pick:null};
+const demand=o=>o.chg>=8?["fast","go"]:o.chg>=3?["grow","go"]:o.chg>-2?["steady","mid"]:["shrink","stop"];
+const robo=o=>o.r>=90||o.c.startsWith("53-3");
+const ai=o=>(o.o>=.3||o.b>=.6)?["low","stop"]:(o.o<.05&&o.b<.3&&!robo(o))?["high","go"]:["med","mid"];
+function verdict(o){const d=demand(o)[0],a=ai(o)[0];
+  if(d==="shrink"||a==="low")return["Think twice","stop"];
+  if((d!=="steady"&&a==="high")||(d==="fast"&&a==="med"))return["Strong bet","go"];
+  return["Worth a look","mid"]}
+const money=v=>"$"+Math.round(v).toLocaleString("en-US");
+const num=v=>(v>=10000?Math.round(v/1000)*1000:v>=1000?Math.round(v/100)*100:v).toLocaleString("en-US");
+let payRank=null;
+function score(o){const dp={fast:3,grow:2,steady:1,shrink:0}[demand(o)[0]],ap={high:3,med:1.5,low:0}[ai(o)[0]];
+  if(st.p==="secure")return dp+ap*1.5+Math.min(o.chg,30)/30;
+  if(st.p==="pay")return dp+ap+payRank(o.pay)*4;
+  return dp+ap+Math.log10(Math.max(o.open,1))*1.2}
+function since24(m){const i=(2024-+D.start.slice(0,4))*12+(1-+D.start.slice(5)),n=m.length;return ((m[n-1]+m[n-2]+m[n-3])/(m[i-1]+m[i]+m[i+1])-1)*100}
+function hiring(o){const m=o.g&&D.ads[o.g];if(!m)return null;const g=since24(m),a=since24(D.all);
+  const diff=g-a;const txt=diff>5?"Ads for this kind of work have held up better than most jobs since early 2024":diff<-5?"Ads for this kind of work have dropped more than most jobs since early 2024":"Ads for this kind of work have moved in line with most jobs since early 2024";
+  return[txt,diff>5?"go":diff<-5?"stop":"mid"]}
+function spark(o){const m=o.g&&D.ads[o.g];if(!m)return"";const a=D.all,n=m.length,W=320,H=110,pad={l:4,r:58,t:14,b:20};
+  const lo=Math.min(...m,...a)*.92,hi=Math.max(...m,...a)*1.05,X=i=>pad.l+i/(n-1)*(W-pad.l-pad.r),Y=v=>H-pad.b-(v-lo)/(hi-lo)*(H-pad.t-pad.b);
+  const p=arr=>arr.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+  const c=hiring(o)[1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Job ads for ${esc(o.g)} since 2020 compared with all jobs">
+  <path d="${p(a)}" fill="none" stroke="var(--line)" stroke-width="2"/><path d="${p(m)}" fill="none" stroke="var(--${c})" stroke-width="2.5"/>
+  <text x="${pad.l}" y="${H-2}">2020 (COVID dip)</text><text x="${X(n-1)}" y="${H-2}" text-anchor="end">Now</text>
+  <text x="${X(n-1)+6}" y="${Y(m[n-1])+4}" style="fill:var(--ink);font-weight:700">This field</text><text x="${X(n-1)+6}" y="${Y(a[n-1])+(Math.abs(Y(a[n-1])-Y(m[n-1]))<14?(Y(a[n-1])>Y(m[n-1])?14:-8):4)}">All jobs</text></svg>`}
+function card(o,open){
+  const [v,vc]=verdict(o),[d,dc]=demand(o),[a,ac]=ai(o),h=hiring(o);
+  const dTxt={fast:"Growing fast",grow:"Growing",steady:"Holding steady",shrink:"Shrinking"}[d]+`: about ${Math.abs(o.chg).toFixed(0)}% ${o.chg>=0?"more":"fewer"} jobs expected by 2032 (average job: +3%).`;
+  const aTxt=a==="med"&&robo(o)&&o.o<.05&&o.b<.3?(o.c.startsWith("53-3")?"Partly exposed: AI chatbots can't do this, but self-driving vehicles could take over some of it.":"Partly exposed: AI chatbots can't do this, but machines and robots could take over some of it."):{high:"Hard to automate: AI is rarely used for this work, and it's hard for machines to do.",med:"Partly exposed: AI can help with some of this work.",low:"Highly exposed: AI is already used for a lot of this work."}[a];
+  const pr=payRank(o.pay),pTxt=`${money(o.pay)} a year, ${pr>.75?"well above":pr>.5?"above":pr>.25?"below":"well below"} the typical job.`;
+  return `<article class="card"><span class="badge b-${vc}">${v}</span><h3>${esc(o.t.charAt(0).toUpperCase()+o.t.slice(1))}</h3>
+  <div class="fact"><i class="i-${dc}"></i><span><b>Future demand.</b> ${dTxt}</span></div>
+  <div class="fact"><i class="i-${ac}"></i><span><b>AI risk.</b> ${aTxt}</span></div>
+  <div class="fact"><i class="i-info"></i><span><b>Pay.</b> ${pTxt}</span></div>
+  <div class="fact"><i class="i-info"></i><span><b>Getting in.</b> ${ZTXT[o.z]}.</span></div>
+  <details${open?" open":""}><summary>More: openings and hiring now</summary>
+  <p class="small" style="color:var(--ink)">About <b>${num(o.open)}</b> openings a year in the US, and ${num(o.e)} people do this job.</p>
+  ${h?`<p class="small" style="color:var(--ink)">${h[0]}.</p>${spark(o)}<p class="small">Indeed job ads for ${esc(o.g)}, Feb 2020 to now. Grey line: all jobs.</p>`:""}
+  </details></article>`}
+function matches(){return D.occ.filter(o=>o.z<=st.z&&(!st.i.length||o.i.some(x=>st.i.includes(x))))}
+function renderQuiz(){
+  $("qI").innerHTML=INT.map(([k,l])=>`<button type="button" data-i="${k}" aria-pressed="${st.i.includes(k)}">${l}</button>`).join("");
+  $("qZ").innerHTML=ZON.map(([k,l])=>`<button type="button" data-z="${k}" aria-pressed="${st.z===k}">${l}</button>`).join("");
+  $("qP").innerHTML=PRI.map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${st.p===k}">${l}</button>`).join("");
+}
+function renderResults(){
+  const M=matches().sort((a,b)=>score(b)-score(a));const top=M.slice(0,6);
+  const strong=M.filter(o=>verdict(o)[0]==="Strong bet").length;
+  $("rTitle").textContent=st.i.length?"Your best bets":"Best bets across all jobs";
+  $("rSub").textContent=`From ${M.length} jobs that fit your answers, ${strong} are strong bets: growing and hard to automate. Here are the top ${top.length}, ranked by ${({secure:"job security",pay:"pay",open:"number of openings"})[st.p]}.`;
+  $("cards").innerHTML=top.map(o=>card(o,false)).join("")||`<p class="sub">No jobs match all three answers. Try allowing more training, or picking another interest.</p>`;
+}
+function renderList(){
+  const q=st.q.trim().toLowerCase();
+  let L=D.occ.filter(o=>(!q||o.t.toLowerCase().includes(q)||(o.g||"").toLowerCase().includes(q))&&(st.fv==="all"||verdict(o)[0]===st.fv));
+  L.sort((a,b)=>q?a.t.localeCompare(b.t):score(b)-score(a));
+  $("fv").innerHTML=["all","Strong bet","Worth a look","Think twice"].map(k=>`<button type="button" data-fv="${k}" aria-pressed="${st.fv===k}">${k==="all"?"All":k}</button>`).join("");
+  $("list").innerHTML=L.slice(0,st.n).map(o=>{const [v,vc]=verdict(o),[,dc]=demand(o),[,ac]=ai(o);
+    return `<div class="row" role="button" tabindex="0" data-c="${o.c}"><span><span class="t">${esc(o.t.charAt(0).toUpperCase()+o.t.slice(1))}</span><small>${money(o.pay)} · ${o.chg>=0?"+":"−"}${Math.abs(o.chg).toFixed(0)}% jobs by 2032</small></span><span class="dots"><i class="i-${dc}" title="Demand"></i><i class="i-${ac}" title="AI risk"></i><b style="color:var(--${vc})">${v}</b></span></div>`}).join("")||`<p class="sub">No jobs found. Try a simpler word, like "nurse" or "engineer".</p>`;
+  $("moreBtn").hidden=L.length<=st.n;
+  const p=st.pick&&D.occ.find(o=>o.c===st.pick);$("picked").innerHTML=p?card(p,true):"";
+}
+function save(){window.claude?.hot?.snapshot?.(()=>st)}
+document.addEventListener("click",e=>{const b=e.target.closest("button,[data-c]");if(!b)return;
+  if(b.dataset.i){const k=b.dataset.i;st.i=st.i.includes(k)?st.i.filter(x=>x!==k):[...st.i,k];renderQuiz();renderResults()}
+  else if(b.dataset.z){st.z=+b.dataset.z;renderQuiz();renderResults()}
+  else if(b.dataset.p){st.p=b.dataset.p;renderQuiz();renderResults();renderList()}
+  else if(b.dataset.fv){st.fv=b.dataset.fv;st.n=30;renderList()}
+  else if(b.id==="moreBtn"){st.n+=30;renderList()}
+  else if(b.dataset.c){st.pick=b.dataset.c;renderList();$("open").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  save()});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset?.c){e.preventDefault();e.target.click()}});
+$("find").addEventListener("input",e=>{st.q=e.target.value;st.n=30;renderList();save()});
+addEventListener("claude:export",e=>{if(!D)return;e.detail.setRows("#list",D.occ.map(o=>({"Job":o.t,"Verdict":verdict(o)[0],"Jobs by 2032":(o.chg>=0?"+":"")+o.chg+"%","AI risk":ai(o)[0],"Median pay":money(o.pay),"Openings a year":o.open,"Training":ZTXT[o.z]})))});
+const start=async d=>{if(d&&d.z)st={...st,...d};
+  try{D=await (await fetch("data.json")).json()}catch(err){$("rSub").textContent="Couldn't load the career data. Try reloading the page.";return}
+  const pays=D.occ.map(o=>o.pay).sort((a,b)=>a-b);payRank=v=>{let lo=0,hi=pays.length;while(lo<hi){const m=lo+hi>>1;pays[m]<v?lo=m+1:hi=m}return lo/pays.length};
+  $("find").value=st.q;renderQuiz();renderResults();renderList()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
