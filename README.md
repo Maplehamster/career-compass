@@ -13,3 +13,5 @@ Live: https://maplehamster.github.io/career-compass/
 - Job ads: Indeed Hiring Lab, https://github.com/hiring-lab/job_postings_tracker (CC BY 4.0)
 
 Figures are US-based estimates, not guarantees.
+
+Font: Figtree (SIL Open Font License), self-hosted.
